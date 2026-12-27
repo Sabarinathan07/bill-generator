@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bill Generator
 
-## Getting Started
+A small web app that creates sample restaurant receipts as PDFs. Fill in the details, check the live preview and download.
 
-First, run the development server:
+**Live demo:** [bills.sabari.dev](https://bills.sabari.dev)
+
+> The receipts contain made-up data, such as random times and table numbers. Use them for demos, design mock-ups and testing. They are not proof of a purchase, so don't use them for expense claims, tax or accounting.
+
+## What it does
+
+- **Restaurant details:** set the name, address and phone number.
+- **Menu items:** add or remove items. Amounts and totals update as you type.
+- **Batches:** choose a date range and the number of bills per day, and it creates one PDF for each bill.
+- **Live preview:** see the receipt before you download it.
+- **Private:** PDFs are made in your browser with jsPDF. There is no backend, account or database, and nothing you type is saved.
+
+## Run it
+
+You need Node.js 18.18 or later.
 
 ```bash
+git clone https://github.com/Sabarinathan07/bill-generator.git
+cd bill-generator
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+For a production build, run `npm run build` and then `npm start`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How it is built
 
-## Learn More
+Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4 and jsPDF.
 
-To learn more about Next.js, take a look at the following resources:
+| File | What it does |
+|---|---|
+| `src/components/BillGenerator.tsx` | The form, preview and PDF drawing |
+| `src/app/page.tsx` | The page around it |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+jsPDF is loaded only when you click download, which keeps the first page load small.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Limits
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- A receipt fits up to seven items. More than that runs off the bottom of the PDF.
+- There is no tax or discount line, so the gross amount always equals the subtotal.
+- Each bill is a separate file. Your browser may ask for permission to download several at once.
+- There are no automated tests yet.
